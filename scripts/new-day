@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Scaffold a new day:  scripts/new-day 3  -> src/bin/3.rs + empty data/examples/3.txt
+# The real input is downloaded automatically the first time you run `cargo solve 3`.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+day=$((10#${1:?usage: scripts/new-day <day>}))
+bin="src/bin/$day.rs"
+
+if [[ -e $bin ]]; then
+  echo "• $bin already exists, leaving it alone"
+else
+  sed "s/__DAY__/$day/" templates/day.rs > "$bin"
+  echo "✓ created $bin"
+fi
+[[ -e data/examples/$day.txt ]] || touch "data/examples/$day.txt"
+echo "→ paste the example into data/examples/$day.txt, then: cargo try $day / cargo solve $day"
